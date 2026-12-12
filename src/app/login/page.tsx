@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Mail, Loader2 } from "lucide-react";
@@ -13,8 +13,17 @@ export default function LoginPage() {
   const [step, setStep] = useState<"email" | "otp">("email");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [cooldown, setCooldown] = useState(0);
   const router = useRouter();
   const supabase = createClient();
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setTimeout(() => {
+      setCooldown((current) => Math.max(0, current - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +34,18 @@ export default function LoginPage() {
       email,
       options: {
         shouldCreateUser: false, // hanya login, register di halaman register
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
 
     if (error) {
-      setMessage(error.message);
+      const isRateLimited = /rate limit|too many requests|over_email_send_rate_limit/i.test(error.message);
+      setMessage(isRateLimited
+        ? "Pengiriman email sedang dibatasi oleh Supabase. Tunggu sebelum mencoba lagi. Untuk penggunaan normal, aktifkan Custom SMTP di Supabase."
+        : error.message);
+      if (isRateLimited) setCooldown(60);
     } else {
+      setCooldown(60);
       setStep("otp");
       setMessage("Kode OTP telah dikirim ke email kamu.");
     }
@@ -113,11 +128,13 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || cooldown > 0}
                 className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
+                ) : cooldown > 0 ? (
+                  `Kirim ulang dalam ${cooldown} detik`
                 ) : (
                   "Kirim Kode OTP"
                 )}
