@@ -22,16 +22,15 @@ WhatsApp-like messaging app
 3. Upload **semua isi folder** `chatverse-app` ke repository tersebut
 4. Buka [vercel.com](https://vercel.com) → Login pakai GitHub
 5. Klik **Add New Project** → pilih repository `chatverse`
-6. Di bagian **Environment Variables**, tambahkan 2 variabel ini untuk **Production, Preview, dan Development**. Nilainya harus berasal dari project Supabase milikmu:
+6. Di bagian **Environment Variables**, tambahkan 2 ini:
 
 | Name | Value |
 |------|-------|
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://fflzpgfqtwprryqumojk.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmbHpwZ2ZxdHdwcnJ5cXVtb2prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTkzNjQsImV4cCI6MjExMjU3NTM2NH0.r0Q_YoEbmFOhX_rlp5HKK8hsDE0xW0u--oUJZPWklhE` |
 
-7. Pastikan **Root Directory** di Vercel menunjuk ke folder `chatverse-app` jika repository masih menyimpan folder tersebut sebagai direktori teratas. Jika kamu meng-upload isi folder `chatverse-app` langsung ke root repository, biarkan Root Directory kosong (`./`).
-8. Klik **Deploy**
-9. Tunggu selesai → kamu dapat link seperti:  
+7. Klik **Deploy**
+8. Tunggu selesai → kamu dapat link seperti:  
    `https://chatverse-xxxx.vercel.app`
 
 ### 3. Setelah Deploy
