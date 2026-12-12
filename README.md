@@ -35,25 +35,8 @@ WhatsApp-like messaging app
 
 ### 3. Setelah Deploy
 Di Supabase → **Authentication → URL Configuration**:
-- Site URL: isi dengan domain produksi Vercel yang sebenarnya, misalnya `https://nama-project.vercel.app` (jangan `localhost`).
-- Redirect URLs: tambahkan `https://nama-project.vercel.app/auth/callback`.
-- Jika menggunakan domain preview Vercel, tambahkan juga domain preview yang dipakai.
-
-Kode aplikasi mengirim `emailRedirectTo` ke `https://domain-aktif/auth/callback`, sehingga tautan verifikasi kembali ke aplikasi yang sedang dibuka.
-
-### 4. Atasi email rate limit
-Supabase built-in email sender hanya mengirim sekitar **2 email per jam untuk seluruh project**. Ini bukan batas yang bisa dihilangkan dari kode aplikasi. Untuk mengirim email ke pengguna lain dan menaikkan kuota:
-1. Siapkan layanan SMTP (misalnya Resend, Brevo, atau penyedia SMTP lain) dan verifikasi domain pengirim.
-2. Buka Supabase → **Project Settings / Authentication → SMTP Settings** (nama menu dapat berbeda).
-3. Aktifkan Custom SMTP, lalu isi host, port, username, password, dan alamat pengirim dari penyedia SMTP.
-4. Buka **Authentication → Rate Limits** dan atur batas email sesuai kapasitas penyedia.
-
-Jangan masukkan password SMTP ke kode frontend, GitHub, atau variabel `NEXT_PUBLIC_*`. Simpan hanya di pengaturan SMTP Supabase.
-
-### 5. Template email konfirmasi
-Di Supabase → **Authentication → Email Templates → Confirm signup**, gunakan tautan `{{ .ConfirmationURL }}` agar Supabase meneruskan pengguna ke `emailRedirectTo`. Jangan hardcode `http://localhost:3000` atau `{{ .SiteURL }}` pada tautan konfirmasi.
-
-Jika ingin pengguna mengetik OTP, template email perlu menampilkan `{{ .Token }}`. Tautan konfirmasi dan OTP adalah dua cara berbeda; pilih satu alur dan sesuaikan template dengan tampilan aplikasi.
+- Site URL: `https://chatverse-xxxx.vercel.app`
+- Redirect URLs: `https://chatverse-xxxx.vercel.app/auth/callback`
 
 ---
 

@@ -15,27 +15,38 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [cooldown, setCooldown] = useState(0);
-  const router = useRouter();
-  const supabase = createClient();
 
   useEffect(() => {
     if (cooldown <= 0) return;
-    const timer = window.setTimeout(() => {
-      setCooldown((current) => Math.max(0, current - 1));
+    const timer = window.setInterval(() => {
+      setCooldown((value) => Math.max(0, value - 1));
     }, 1000);
-    return () => window.clearTimeout(timer);
+    return () => window.clearInterval(timer);
   }, [cooldown]);
+
+  const readableAuthError = (error: { message: string }) => {
+    const text = error.message.toLowerCase();
+    if (text.includes("rate limit") || text.includes("too many") || text.includes("email rate")) {
+      return "Terlalu banyak permintaan email. Tunggu beberapa menit sebelum meminta kode baru.";
+    }
+    if (text.includes("already registered") || text.includes("already exists")) {
+      return "Email ini sudah terdaftar. Silakan masuk melalui halaman login.";
+    }
+    return error.message;
+  };
+  const router = useRouter();
+  const supabase = createClient();
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setMessage("");
 
+    const normalizedEmail = email.trim().toLowerCase();
     const { error } = await supabase.auth.signInWithOtp({
-      email,
+      email: normalizedEmail,
       options: {
         shouldCreateUser: true,
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           display_name: displayName,
         },
@@ -43,15 +54,30 @@ export default function RegisterPage() {
     });
 
     if (error) {
-      const isRateLimited = /rate limit|too many requests|over_email_send_rate_limit/i.test(error.message);
-      setMessage(isRateLimited
-        ? "Pengiriman email sedang dibatasi oleh Supabase. Tunggu sebelum mencoba lagi. Untuk penggunaan normal, aktifkan Custom SMTP di Supabase."
-        : error.message);
-      if (isRateLimited) setCooldown(60);
+      setMessage(readableAuthError(error));
+    } else {
+      setEmail(normalizedEmail);
+      setStep("otp");
+      setCooldown(60);
+      setMessage("Kode OTP 6 digit telah dikirim. Cek inbox atau folder spam.");
+    }
+    setLoading(false);
+  };
+
+  const handleResendOtp = async () => {
+    if (cooldown > 0 || loading) return;
+    setLoading(true);
+    setMessage("");
+    const { error } = await supabase.auth.signInWithOtp({
+      email: email.trim().toLowerCase(),
+      options: { shouldCreateUser: true, data: { display_name: displayName } },
+    });
+    if (error) {
+      setMessage(readableAuthError(error));
+      if (error.message.toLowerCase().includes("rate limit")) setCooldown(60);
     } else {
       setCooldown(60);
-      setStep("otp");
-      setMessage("Kode OTP telah dikirim ke email kamu. Cek inbox / spam.");
+      setMessage("Kode OTP baru telah dikirim. Gunakan kode yang paling baru.");
     }
     setLoading(false);
   };
@@ -68,7 +94,7 @@ export default function RegisterPage() {
     });
 
     if (error) {
-      setMessage(error.message);
+      setMessage(readableAuthError(error));
       setLoading(false);
       return;
     }
@@ -144,13 +170,11 @@ export default function RegisterPage() {
 
               <button
                 type="submit"
-                disabled={loading || cooldown > 0}
+                disabled={loading}
                 className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
-                ) : cooldown > 0 ? (
-                  `Kirim ulang dalam ${cooldown} detik`
                 ) : (
                   "Kirim Kode OTP"
                 )}
@@ -164,10 +188,14 @@ export default function RegisterPage() {
                 </label>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                   placeholder="Masukkan 6 digit kode"
                   required
+                  pattern="[0-9]{6}"
+                  minLength={6}
                   maxLength={6}
                   className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 transition text-center text-2xl tracking-widest"
                 />
@@ -178,7 +206,7 @@ export default function RegisterPage() {
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || otp.length !== 6}
                 className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? (
@@ -186,6 +214,15 @@ export default function RegisterPage() {
                 ) : (
                   "Verifikasi & Daftar"
                 )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleResendOtp}
+                disabled={loading || cooldown > 0}
+                className="w-full text-sm text-primary disabled:text-muted-foreground"
+              >
+                {cooldown > 0 ? `Kirim ulang kode dalam ${cooldown} detik` : "Kirim ulang kode OTP"}
               </button>
 
               <button
