@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default: WhatsApp Dark inspired */
+  --background: #0b141a;
+  --foreground: #e9edef;
+  --card: #111b21;
+  --card-foreground: #e9edef;
+  --primary: #00a884;
+  --primary-foreground: #ffffff;
+  --muted: #202c33;
+  --muted-foreground: #8696a0;
+  --border: #2a3942;
+  --accent: #182229;
+  --accent-foreground: #e9edef;
+  --success: #00a884;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius: 0.75rem;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Liquid Glass Theme */
+[data-theme="liquid-glass"] {
+  --background: #0a0a0f;
+  --foreground: #f0f0f5;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f0f0f5;
+  --primary: #a78bfa;
+  --primary-foreground: #0a0a0f;
+  --muted: rgba(255, 255, 255, 0.08);
+  --muted-foreground: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: rgba(167, 139, 250, 0.15);
+  --accent-foreground: #f0f0f5;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+/* Material You */
+[data-theme="material-you"] {
+  --background: #1c1b1f;
+  --foreground: #e6e1e5;
+  --card: #2b2930;
+  --card-foreground: #e6e1e5;
+  --primary: #d0bcff;
+  --primary-foreground: #381e72;
+  --muted: #2b2930;
+  --muted-foreground: #cac4d0;
+  --border: #49454f;
+  --accent: #4a4458;
+  --accent-foreground: #e6e1e5;
+  --success: #4ade80;
+  --warning: #facc15;
+  --danger: #f87171;
+}
+
+/* OLED Pure Black */
+[data-theme="oled-black"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --primary: #25d366;
+  --primary-foreground: #000000;
+  --muted: #111111;
+  --muted-foreground: #888888;
+  --border: #1a1a1a;
+  --accent: #111111;
+  --accent-foreground: #ffffff;
+}
+
+/* Neon Cyber */
+[data-theme="neon-cyber"] {
+  --background: #0d0221;
+  --foreground: #e0e0ff;
+  --card: #1a0a3e;
+  --card-foreground: #e0e0ff;
+  --primary: #00f5ff;
+  --primary-foreground: #0d0221;
+  --muted: #2a1a5e;
+  --muted-foreground: #a0a0c0;
+  --border: #3a2a7e;
+  --accent: #2a1a5e;
+  --accent-foreground: #e0e0ff;
+  --success: #00ff9f;
+  --warning: #ff00aa;
+  --danger: #ff0055;
+}
+
+/* Light Classic */
+[data-theme="whatsapp-light"] {
+  --background: #f0f2f5;
+  --foreground: #111b21;
+  --card: #ffffff;
+  --card-foreground: #111b21;
+  --primary: #00a884;
+  --primary-foreground: #ffffff;
+  --muted: #e9edef;
+  --muted-foreground: #667781;
+  --border: #d1d7db;
+  --accent: #f0f2f5;
+  --accent-foreground: #111b21;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Glass effect utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Safe area for mobile */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
