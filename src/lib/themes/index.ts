@@ -2,10 +2,15 @@ export interface Theme {
   id: string;
   name: string;
   color: string;
-  category: "dark" | "light" | "glass" | "material" | "neon" | "nature" | "special";
+  category: "dark" | "light" | "glass" | "material" | "neon" | "nature" | "special" | "noir" | "ios";
 }
 
 export const THEMES: Theme[] = [
+  // whyachat & iOS
+  { id: "whyachat", name: "whyachat Noir", color: "#ffffff", category: "noir" },
+  { id: "ios-dark", name: "iOS Dark", color: "#0a84ff", category: "ios" },
+  { id: "ios-light", name: "iOS Light", color: "#007aff", category: "ios" },
+
   // Classic
   { id: "whatsapp-dark", name: "WhatsApp Dark", color: "#00a884", category: "dark" },
   { id: "whatsapp-light", name: "WhatsApp Light", color: "#00a884", category: "light" },

@@ -68,7 +68,7 @@ export default function WarningFullscreen() {
 
           <h2 className="text-xl font-bold mb-2">Peringatan Resmi</h2>
           <p className="text-muted-foreground text-sm mb-4">
-            Kamu menerima peringatan dari tim ChatVerse
+            Kamu menerima peringatan dari tim whyachat
           </p>
 
           <div className="w-full bg-muted/50 rounded-xl p-4 mb-6 text-left">

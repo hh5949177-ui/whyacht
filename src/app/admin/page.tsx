@@ -85,7 +85,7 @@ export default function AdminPanelPage() {
           <Shield className="text-primary" size={24} />
           <h1 className="text-xl font-bold">Admin Panel</h1>
         </div>
-        <div className="text-sm text-muted-foreground">ChatVerse Control</div>
+        <div className="text-sm text-muted-foreground">whyachat Control</div>
       </header>
 
       <div className="flex">

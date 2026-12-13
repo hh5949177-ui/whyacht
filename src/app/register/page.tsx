@@ -32,6 +32,10 @@ export default function RegisterPage() {
     if (text.includes("already registered") || text.includes("already exists")) {
       return "Email ini sudah terdaftar. Silakan masuk melalui halaman login.";
     }
+    if (text.includes("error sending") || text.includes("sending magic link") || text.includes("sending confirmation")) {
+      console.error("[auth] Supabase gagal mengirim email:", error.message);
+      return "Server gagal mengirim email kode. Tunggu beberapa menit lalu coba lagi, atau hubungi admin whyachat.";
+    }
     return error.message;
   };
   const router = useRouter();
@@ -119,7 +123,7 @@ export default function RegisterPage() {
           <div className="relative w-24 h-24 mb-4">
             <Image
               src="/icon.png"
-              alt="ChatVerse"
+              alt="whyachat"
               fill
               className="object-contain drop-shadow-2xl"
               priority
@@ -127,11 +131,11 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-3xl font-bold tracking-tight">Buat Akun</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Bergabung dengan ChatVerse
+            Bergabung dengan whyachat
           </p>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-6 shadow-xl">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-xl wa-rise wa-glow-card">
           {step === "form" ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>

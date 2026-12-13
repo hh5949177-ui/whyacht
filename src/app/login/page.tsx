@@ -31,6 +31,10 @@ export default function LoginPage() {
     if (text.includes("invalid") || text.includes("expired")) {
       return "Kode OTP salah atau sudah kedaluwarsa. Periksa email atau minta kode baru.";
     }
+    if (text.includes("error sending") || text.includes("sending magic link") || text.includes("sending confirmation")) {
+      console.error("[auth] Supabase gagal mengirim email:", error.message);
+      return "Server gagal mengirim email kode. Tunggu beberapa menit lalu coba lagi, atau hubungi admin whyachat.";
+    }
     return error.message;
   };
   const router = useRouter();
@@ -120,19 +124,19 @@ export default function LoginPage() {
           <div className="relative w-24 h-24 mb-4">
             <Image
               src="/icon.png"
-              alt="ChatVerse"
+              alt="whyachat"
               fill
               className="object-contain drop-shadow-2xl"
               priority
             />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">ChatVerse</h1>
+          <h1 className="text-3xl font-bold tracking-tight">whyachat</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             Pesan, Status & Panggilan
           </p>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-6 shadow-xl">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-xl wa-rise wa-glow-card">
           {step === "email" ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>

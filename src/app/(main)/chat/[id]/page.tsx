@@ -94,7 +94,7 @@ export default function ChatRoomPage() {
       },
       {
         id: "2",
-        content: "Baik, lagi ngoding ChatVerse 🔥",
+        content: "Baik, lagi ngoding whyachat 🔥",
         type: "text",
         file_url: null,
         file_name: null,

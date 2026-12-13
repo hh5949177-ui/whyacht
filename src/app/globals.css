@@ -2,8 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Default: WhatsApp Dark inspired */
+/* ============================================================
+   whyachat Noir (tema default): hitam pekat dengan cahaya putih
+   ============================================================ */
+:root,
+[data-theme="whyachat"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #080808;
+  --card-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --muted: #141414;
+  --muted-foreground: #9a9a9f;
+  --border: #242424;
+  --accent: #1a1a1a;
+  --accent-foreground: #ffffff;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --glow: rgba(255, 255, 255, 0.45);
+  --radius: 0.875rem;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* WhatsApp Dark (tema lama, tetap bisa dipilih) */
+[data-theme="whatsapp-dark"] {
   --background: #0b141a;
   --foreground: #e9edef;
   --card: #111b21;
@@ -20,6 +44,61 @@
   --danger: #ef4444;
   --radius: 0.75rem;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   iOS Dark & iOS Light: warna sistem iOS, sudut lebih membulat
+   ============================================================ */
+[data-theme="ios-dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #1c1c1e;
+  --card-foreground: #ffffff;
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --muted: #2c2c2e;
+  --muted-foreground: #8e8e93;
+  --border: #38383a;
+  --accent: #2c2c2e;
+  --accent-foreground: #ffffff;
+  --success: #30d158;
+  --warning: #ff9f0a;
+  --danger: #ff453a;
+  --glow: rgba(10, 132, 255, 0.35);
+  --radius: 1rem;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+
+[data-theme="ios-light"] {
+  --background: #f2f2f7;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --primary: #007aff;
+  --primary-foreground: #ffffff;
+  --muted: #e5e5ea;
+  --muted-foreground: #8e8e93;
+  --border: #c6c6c8;
+  --accent: #e5e5ea;
+  --accent-foreground: #000000;
+  --success: #34c759;
+  --warning: #ff9500;
+  --danger: #ff3b30;
+  --glow: rgba(0, 122, 255, 0.25);
+  --radius: 1rem;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+
+/* iOS: sentuhan tombol seperti iPhone */
+[data-theme^="ios"] button:active,
+[data-theme^="ios"] a:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+[data-theme^="ios"] header {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* Liquid Glass Theme */
@@ -113,6 +192,66 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
+  }
+}
+
+/* ============================================================
+   whyachat Noir: cahaya putih & animasi
+   ============================================================ */
+@keyframes wa-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes wa-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes wa-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.35); }
+}
+
+/* Cahaya lembut di bagian atas layar */
+html[data-theme="whyachat"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 255, 255, 0.16), transparent 70%);
+  animation: wa-breathe 7s ease-in-out infinite;
+}
+
+[data-theme="whyachat"] .bg-primary {
+  box-shadow: 0 0 22px -4px var(--glow);
+}
+
+[data-theme="whyachat"] input:focus {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 24px -6px var(--glow);
+}
+
+[data-theme="whyachat"] .wa-glow-card {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 40px -12px rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="whyachat"] .wa-pulse {
+  animation: wa-pulse-glow 2.4s ease-in-out infinite;
+}
+
+/* Animasi masuk untuk kartu */
+.wa-rise {
+  animation: wa-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

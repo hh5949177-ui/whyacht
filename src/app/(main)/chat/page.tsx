@@ -39,7 +39,7 @@ export default function ChatPage() {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-lg border-b border-border px-4 py-3">
         <div className="flex items-center justify-between mb-3">
-          <h1 className="text-2xl font-bold">ChatVerse</h1>
+          <h1 className="text-2xl font-bold">whyachat</h1>
           <div className="flex items-center gap-3">
             <button className="p-2 rounded-full hover:bg-muted transition">
               <MessageSquarePlus size={22} />

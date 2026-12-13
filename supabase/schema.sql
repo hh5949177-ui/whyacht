@@ -1,4 +1,4 @@
--- ChatVerse Database Schema
+-- whyachat Database Schema
 -- Jalankan di Supabase SQL Editor
 
 create extension if not exists "uuid-ossp";

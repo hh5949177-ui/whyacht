@@ -2,13 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
+// Jalankan sebelum halaman tampil supaya tema tersimpan tidak "berkedip" atau hilang di halaman lain.
+const themeBoot = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}`;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: "ChatVerse",
+  title: "whyachat",
   description: "Modern messaging platform with status, calls, and more",
   icons: {
     icon: "/icon.png",
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b141a",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -31,8 +34,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-theme="whyachat" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         {children}
       </body>
     </html>

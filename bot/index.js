@@ -1,5 +1,5 @@
 /**
- * ChatVerse Telegram Admin Bot
+ * whyachat Telegram Admin Bot
  * 
  * Fitur:
  * - Cek semua akun
@@ -41,7 +41,7 @@ bot.start(async (ctx) => {
   }
 
   await ctx.reply(
-    `🛡 *ChatVerse Admin Bot*\n\nSelamat datang, ${ctx.from.first_name}!\n\nGunakan tombol di bawah untuk mengelola platform.`,
+    `🛡 *whyachat Admin Bot*\n\nSelamat datang, ${ctx.from.first_name}!\n\nGunakan tombol di bawah untuk mengelola platform.`,
     {
       parse_mode: "Markdown",
       ...Markup.keyboard([
@@ -365,7 +365,7 @@ bot.hears("📊 Statistik", async (ctx) => {
     .eq("status", "pending");
 
   await ctx.reply(
-    `📊 *Statistik ChatVerse*\n\n` +
+    `📊 *Statistik whyachat*\n\n` +
       `Total Akun: *${total || 0}*\n` +
       `Terverifikasi: *${verified || 0}*\n` +
       `Ditangguhkan: *${suspended || 0}*\n` +
@@ -383,7 +383,7 @@ bot.catch((err, ctx) => {
 });
 
 bot.launch().then(() => {
-  console.log("🤖 ChatVerse Admin Bot is running...");
+  console.log("🤖 whyachat Admin Bot is running...");
 });
 
 process.once("SIGINT", () => bot.stop("SIGINT"));

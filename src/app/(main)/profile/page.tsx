@@ -22,6 +22,9 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const THEMES = [
+  { id: "whyachat", name: "whyachat Noir", color: "#ffffff" },
+  { id: "ios-dark", name: "iOS Dark", color: "#0a84ff" },
+  { id: "ios-light", name: "iOS Light", color: "#007aff" },
   { id: "whatsapp-dark", name: "WhatsApp Dark", color: "#00a884" },
   { id: "whatsapp-light", name: "WhatsApp Light", color: "#00a884" },
   { id: "liquid-glass", name: "Liquid Glass", color: "#a78bfa" },
@@ -62,7 +65,7 @@ const THEMES = [
 
 export default function ProfilePage() {
   const [showThemes, setShowThemes] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState("whatsapp-dark");
+  const [currentTheme, setCurrentTheme] = useState("whyachat");
   const router = useRouter();
   const supabase = createClient();
 
@@ -94,7 +97,7 @@ export default function ProfilePage() {
     {
       icon: Palette,
       label: "Tema & Tampilan",
-      desc: "35+ tema termasuk Liquid Glass & Material You",
+      desc: "whyachat Noir, iOS Dark & Light, dan 35+ tema lainnya",
       action: () => setShowThemes(true),
     },
     { icon: MessageSquare, label: "Obrolan", desc: "Tema obrolan, wallpaper, riwayat" },
@@ -132,7 +135,7 @@ export default function ProfilePage() {
               )}
             >
               <div
-                className="w-10 h-10 rounded-full mb-3 shadow-lg"
+                className={cn("w-10 h-10 rounded-full mb-3 shadow-lg", currentTheme === theme.id && "wa-pulse")}
                 style={{ backgroundColor: theme.color }}
               />
               <p className="font-medium text-sm">{theme.name}</p>

@@ -1,4 +1,4 @@
-# ChatVerse
+# whyachat
 
 WhatsApp-like messaging app  
 **Next.js 15 + Supabase + Telegram Bot**
@@ -18,10 +18,10 @@ WhatsApp-like messaging app
 
 ### 2. Deploy ke Vercel
 1. Buat akun di [github.com](https://github.com) (kalau belum)
-2. Buat repository baru (contoh nama: `chatverse`)
-3. Upload **semua isi folder** `chatverse-app` ke repository tersebut
+2. Buat repository baru (contoh nama: `whyachat`)
+3. Upload **semua isi folder** `whyachat-app` ke repository tersebut
 4. Buka [vercel.com](https://vercel.com) → Login pakai GitHub
-5. Klik **Add New Project** → pilih repository `chatverse`
+5. Klik **Add New Project** → pilih repository `whyachat`
 6. Di bagian **Environment Variables**, tambahkan 2 ini:
 
 | Name | Value |
@@ -31,12 +31,12 @@ WhatsApp-like messaging app
 
 7. Klik **Deploy**
 8. Tunggu selesai → kamu dapat link seperti:  
-   `https://chatverse-xxxx.vercel.app`
+   `https://whyachat-xxxx.vercel.app`
 
 ### 3. Setelah Deploy
 Di Supabase → **Authentication → URL Configuration**:
-- Site URL: `https://chatverse-xxxx.vercel.app`
-- Redirect URLs: `https://chatverse-xxxx.vercel.app/auth/callback`
+- Site URL: `https://whyachat-xxxx.vercel.app`
+- Redirect URLs: `https://whyachat-xxxx.vercel.app/auth/callback`
 
 ---
 
@@ -45,7 +45,9 @@ Di Supabase → **Authentication → URL Configuration**:
 - Bottom Dock: Chat · Status · Panggilan · Profil
 - Login Google + Email OTP
 - Room Chat + Long-press menu (reaksi, balas, hapus hanya untuk kita, dll)
-- 35+ Tema (Liquid Glass, Material You, dll)
+- Tema default **whyachat Noir** (hitam + cahaya putih, animasi)
+- Tema **iOS Dark** & **iOS Light** (Pengaturan → Tema & Tampilan)
+- 35+ tema lain (Liquid Glass, Material You, dll)
 - Admin Panel (`/admin`)
 - Telegram Bot (folder `bot/`)
 - Warning Fullscreen
