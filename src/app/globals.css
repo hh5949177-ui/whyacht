@@ -282,3 +282,50 @@ html[data-theme="whyachat"] body::before {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted-foreground);
 }
+
+/* ===== Animasi whyachat ===== */
+@keyframes wa-msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.wa-msg { animation: wa-msg-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes wa-page-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+.wa-page { animation: wa-page-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes wa-fade { from { opacity: 0; } to { opacity: 1; } }
+.wa-fade { animation: wa-fade 0.2s ease-out both; }
+
+@keyframes wa-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+.wa-pop { animation: wa-pop 0.18s ease-out both; }
+
+@keyframes wa-toast {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.wa-toast { animation: wa-toast 0.25s ease-out both; }
+
+@keyframes wa-rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.wa-rec { animation: wa-rec 1s ease-in-out infinite; }
+
+@keyframes wa-tile {
+  from { opacity: 0; transform: translateY(14px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+.wa-tile { animation: wa-tile 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes wa-progress { from { width: 0; } to { width: 100%; } }
+.wa-progress { animation: wa-progress 5s linear forwards; }
+
+/* Tombol kirim <-> mikrofon */
+.wa-swap {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+.wa-swap-hide { opacity: 0; transform: scale(0.4) rotate(-90deg); pointer-events: none; }
+.wa-swap-show { opacity: 1; transform: none; }

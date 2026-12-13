@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Toaster from "@/components/Toaster";
 
 // Jalankan sebelum halaman tampil supaya tema tersimpan tidak "berkedip" atau hilang di halaman lain.
 const themeBoot = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}`;
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="id" data-theme="whyachat" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        <Toaster />
         {children}
       </body>
     </html>
