@@ -165,7 +165,6 @@ export default function StatusPage() {
 
       {viewing && (
         <Viewer
-          key={viewing.userId}
           items={groups.find((g) => g.userId === viewing.userId)?.list ?? []}
           start={viewing.index}
           me={me}

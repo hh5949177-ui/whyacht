@@ -152,7 +152,10 @@ export default function ChatRoomPage() {
     return out;
   }, [reactRows, me]);
 
-  const memberById = useMemo(() => new Map(members.map((m) => [m.user_id, m])), [members]);
+  const memberById = useMemo(
+    () => new Map<string, MemberRow>(members.map((m) => [m.user_id, m] as [string, MemberRow])),
+    [members]
+  );
 
   const handleReact = async (emoji: string) => {
     if (!menu || !me) return;
